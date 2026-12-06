@@ -150,7 +150,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.0 bin/*.apk \
-            --title "Sosmed Scanner v0.1.0 (Android)" \
-            --notes "APK Android Sosmed Scanner v0.1.0 (debug build, arm64-v8a). Unduh file .apk lalu install; bila Play Protect bertanya, pilih 'Detail selengkapnya' → 'Tetap install'." \
-          || gh release upload v0.1.0 bin/*.apk --clobber
+          gh release create v0.1.1 bin/*.apk \
+            --title "Sosmed Scanner v0.1.1 (Android)" \
+            --notes "APK Android Sosmed Scanner v0.1.1 (debug build, arm64-v8a + armeabi-v7a). Tampilan baru: tombol dan baris hasil berkode warna, ikon aplikasi sendiri. Unduh file .apk lalu install; bila Play Protect bertanya, pilih 'Detail selengkapnya' → 'Tetap install'." \
+          || gh release upload v0.1.1 bin/*.apk --clobber
