@@ -47,6 +47,28 @@ jobs:
           python -m pip install --upgrade pip
           pip install buildozer cython
 
+      - name: Siapkan Android SDK (build-tools stabil)
+        # Buildozer 1.6.0 selalu memilih build-tools TERBARU dari daftar
+        # sdkmanager — saat ini 38.0.0rc1 (versi uji coba) yang tidak bisa
+        # dipasang dari kanal stabil, sehingga build mati di
+        # "Aidl not found" (terbukti run #6, issue #1 di repo).
+        # Solusinya: SDK disiapkan duluan persis di folder yang dipakai
+        # Buildozer ($HOME/.buildozer/android/platform/android-sdk),
+        # berisi build-tools STABIL 35.0.0 + platform API 33, dan spec
+        # memakai android.skip_update = True supaya Buildozer tidak
+        # menimpanya dengan versi uji coba itu.
+        run: |
+          SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK_DIR"
+          cd /tmp
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-6514223_latest.zip
+          unzip -q commandlinetools-linux-6514223_latest.zip
+          mv cmdline-tools "$SDK_DIR/tools"
+          SDKMANAGER="$SDK_DIR/tools/bin/sdkmanager"
+          yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK_DIR" \
+            "platform-tools" "platforms;android-33" "build-tools;35.0.0"
+
       - name: Build APK debug
         # Output build disimpan ke file supaya langkah pelapor di bawah
         # bisa melampirkan ekor log-nya ke sebuah issue publik.
