@@ -19,10 +19,11 @@ jobs:
     # langkah pelapor issue tetap berjalan membawa log-nya.
     timeout-minutes: 55
 
-    # contents: read untuk checkout; issues: write supaya langkah
-    # pelapor error di bawah bisa membuat issue berisi log build.
+    # contents: write untuk checkout + membuat GitHub Release;
+    # issues: write supaya langkah pelapor error di bawah bisa
+    # membuat issue berisi log build.
     permissions:
-      contents: read
+      contents: write
       issues: write
 
     steps:
@@ -139,3 +140,17 @@ jobs:
         with:
           name: sosmed-scanner-apk
           path: bin/*.apk
+
+      # Terbitkan APK yang sama sebagai GitHub Release: unduhan
+      # artifact dari halaman Actions membingungkan di HP (harus
+      # login, format ZIP), sedangkan asset Release adalah tautan
+      # publik permanen yang tinggal ketuk — sekaligus jadi tautan
+      # distribusi gratis untuk promosi.
+      - name: Terbitkan APK ke GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0 bin/*.apk \
+            --title "Sosmed Scanner v0.1.0 (Android)" \
+            --notes "APK Android Sosmed Scanner v0.1.0 (debug build, arm64-v8a). Unduh file .apk lalu install; bila Play Protect bertanya, pilih 'Detail selengkapnya' → 'Tetap install'." \
+          || gh release upload v0.1.0 bin/*.apk --clobber
