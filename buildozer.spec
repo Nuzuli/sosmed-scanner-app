@@ -1,0 +1,62 @@
+[app]
+
+# Nama aplikasi yang tampil di HP
+title = Sosmed Scanner
+
+# Nama paket (unik, huruf kecil, tanpa spasi)
+package.name = sosmedscanner
+
+# Domain paket (kebalikan nama pemilik)
+package.domain = org.nuzuli
+
+# Folder sumber kode (folder ini sendiri)
+source.dir = .
+
+# Ekstensi file yang ikut dibundel
+source.include_exts = py,png,jpg,kv,atlas
+
+# File yang dikecualikan dari bundel
+source.exclude_dirs = tests, .git, .github, venv, .venv
+
+# Versi aplikasi
+version = 0.1.0
+
+# Kebutuhan Python — mesin pemindai hanya memakai pustaka standar,
+# jadi cukup python3 + kivy.
+requirements = python3,kivy
+
+# Orientasi layar: tegak (portrait)
+orientation = portrait
+
+# Mode layar penuh: tidak
+fullscreen = 0
+
+# --- Pengaturan Android ---
+# PENTING: semua token android.* WAJIB di seksi [app] ini.
+# Buildozer hanya membaca token dari seksi 'app' (terverifikasi dari
+# kode sumber buildozer 1.6.0: getdefault('app', 'android.xxx')).
+# Di seksi terpisah [app:android] token-token ini DIABAIKAN total:
+# accept_sdk_license jadi False (sdkmanager berhenti di prompt lisensi
+# saat build di GitHub Actions — penyebab run #2 gagal, 6 Des 2026) dan
+# izin INTERNET tidak terbaca.
+
+# Izin Android yang diminta aplikasi
+android.permissions = INTERNET,ACCESS_NETWORK_STATE
+
+# API level
+android.api = 33
+android.minapi = 21
+android.ndk_api = 21
+
+# Terima lisensi SDK secara otomatis (perlu untuk build di GitHub Actions)
+android.accept_sdk_license = True
+
+# Arsitektur target
+android.archs = arm64-v8a, armeabi-v7a
+
+[buildozer]
+
+# Tingkat log: 2 = detail (membantu saat build bermasalah)
+log_level = 2
+
+warn_on_root = 1
