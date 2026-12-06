@@ -58,12 +58,22 @@ jobs:
         # memakai android.skip_update = True supaya Buildozer tidak
         # menimpanya dengan versi uji coba itu.
         run: |
+          # Semua output langkah ini juga disimpan ke sdk-setup.log,
+          # supaya langkah pelapor issue bisa melampirkannya kalau
+          # langkah ini yang gagal.
+          exec > >(tee "$GITHUB_WORKSPACE/sdk-setup.log") 2>&1
+          set -e
           SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
           mkdir -p "$SDK_DIR"
           cd /tmp
           wget -q https://dl.google.com/android/repository/commandlinetools-linux-6514223_latest.zip
           unzip -q commandlinetools-linux-6514223_latest.zip
-          mv cmdline-tools "$SDK_DIR/tools"
+          # Zip versi 6514223 berisi folder "tools" langsung di akar
+          # (bukan "cmdline-tools") — kegagalan run #7/#9 persis di
+          # sini: mv dari nama folder yang salah. Tangani dua-duanya.
+          if [ -d /tmp/cmdline-tools ]; then mv /tmp/cmdline-tools "$SDK_DIR/tools"; fi
+          if [ -d /tmp/tools ]; then mv /tmp/tools "$SDK_DIR/tools"; fi
+          ls -l "$SDK_DIR/tools/bin/sdkmanager"
           SDKMANAGER="$SDK_DIR/tools/bin/sdkmanager"
           yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null || true
           "$SDKMANAGER" --sdk_root="$SDK_DIR" \
@@ -86,11 +96,15 @@ jobs:
         run: |
           {
             echo "Build APK gagal pada run #${{ github.run_number }}."
-            echo
-            echo '## Log Buildozer — 120 baris terakhir'
-            echo '```'
-            tail -n 120 build-full.log
-            echo '```'
+            for f in build-full.log sdk-setup.log; do
+              if [ -f "$f" ]; then
+                echo
+                echo "## $f — 120 baris terakhir"
+                echo '```'
+                tail -n 120 "$f"
+                echo '```'
+              fi
+            done
           } > issue-body.md
           gh issue create \
             --title "Build gagal run #${{ github.run_number }} — log error" \
