@@ -94,17 +94,33 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Pelapor v3: JANGAN pakai tail polos — saat buildozer gagal,
+          # ia mencetak dump "# ENVIRONMENT:" ratusan baris yang memenuhi
+          # jendela tail dan menyembunyikan error aslinya (terbukti di
+          # issue #2, run #10). Ambil persis konteks di sekitar baris
+          # "Command failed:" + ekor output perintah mentah (baris yang
+          # TIDAK diawali "#"), dengan kode warna ANSI dibersihkan.
           {
             echo "Build APK gagal pada run #${{ github.run_number }}."
-            for f in build-full.log sdk-setup.log; do
-              if [ -f "$f" ]; then
-                echo
-                echo "## $f — 120 baris terakhir"
-                echo '```'
-                tail -n 120 "$f"
-                echo '```'
-              fi
-            done
+            if [ -f build-full.log ]; then
+              echo
+              echo '## build-full.log — konteks di sekitar "Command failed:"'
+              echo '```'
+              sed 's/\x1b\[[0-9;]*m//g' build-full.log | grep -B 60 -A 3 -m 1 "Command failed:" || echo "(baris Command failed tidak ditemukan)"
+              echo '```'
+              echo
+              echo '## build-full.log — 30 baris terakhir output perintah (tanpa baris #)'
+              echo '```'
+              sed 's/\x1b\[[0-9;]*m//g' build-full.log | grep -v '^#' | tail -n 30
+              echo '```'
+            fi
+            if [ -f sdk-setup.log ]; then
+              echo
+              echo '## sdk-setup.log — 40 baris terakhir'
+              echo '```'
+              tail -n 40 sdk-setup.log
+              echo '```'
+            fi
           } > issue-body.md
           gh issue create \
             --title "Build gagal run #${{ github.run_number }} — log error" \
