@@ -8,7 +8,10 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Dipaku di 22.04: di Ubuntu 24.04 (ubuntu-latest sekarang) paket
+    # libtinfo5 dan libncursesw5-dev sudah tidak ada, jadi apt-get gagal
+    # (exit code 100, terbukti di run #1 tanggal 6 Des 2026).
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Ambil kode
