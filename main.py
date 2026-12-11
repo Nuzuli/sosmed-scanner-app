@@ -17,6 +17,8 @@ Button.background_down accept only str", terbukti lewat uji asap
 headless Kivy 2.3.2, 7 Des 2026). background_down diisi "" saja;
 warna keadaan ditekan tidak dipakai.
 
+v0.1.4 (ikon baru): ikon aplikasi diperbarui.
+
 v0.1.3 (perbaikan koneksi): mesin sekarang memakai bundel CA dari
 certifi — tanpa itu semua HTTPS gagal verifikasi sertifikat di
 Android dan semua platform tampil "Tidak ditemukan" (bug sejak

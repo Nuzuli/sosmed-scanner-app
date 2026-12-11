@@ -20,7 +20,7 @@ source.exclude_dirs = tests, .git, .github, venv, .venv
 
 # Versi aplikasi (0.1.2 = perbaikan crash v0.1.1: background_down
 # diisi tuple warna padahal hanya menerima str — lihat main.py)
-version = 0.1.3
+version = 0.1.4
 
 # Ikon aplikasi (baru di v0.1.1: kaca pembesar + siluet pengguna,
 # latar teal gelap — menggantikan ikon bawaan Kivy)
