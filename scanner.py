@@ -1,9 +1,17 @@
 """Mesin pemindai Sosmed Scanner — versi aplikasi Android.
 
 Logika diadaptasi setia dari repo sosmed-scanner (paket sosmed_scanner):
-daftar 20 platform, pola validasi username, dan cara mendeteksi
-ditemukan/tidak (HTTP 200 = ditemukan, 404 = tidak ditemukan) sama persis.
-Hanya memakai pustaka standar (urllib) supaya build mobile tetap ringan.
+pola validasi username dan cara mendeteksi ditemukan/tidak (HTTP 200 =
+ditemukan, 404 = tidak ditemukan) sama persis. Hanya memakai pustaka
+standar (urllib) supaya build mobile tetap ringan.
+
+v0.1.5: daftar platform 20 -> 25. Lima tambahan (Vimeo, Kaggle,
+itch.io, Spotify, Patreon) diuji live 17 Des 2026: username yang
+pasti ada memberi 200 dan username acak memberi 404. Kandidat lain
+ditolak karena tidak bersih: Twitch/Bluesky/Pinterest memberi 200
+untuk username acak juga, Behance/CodePen/LeetCode/npm memberi 403
+(perlindungan bot), Replit tidak bisa diverifikasi dari lingkungan
+uji (koneksi ditolak proxy 403).
 """
 
 import re
@@ -13,14 +21,15 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Callable, Iterator, List, Optional
 
-APP_VERSION = "0.1.3"
+APP_VERSION = "0.1.5"
 USER_AGENT = (
     f"sosmed-scanner-app/{APP_VERSION} "
     "(+https://github.com/Nuzuli/sosmed-scanner)"
 )
 DEFAULT_TIMEOUT = 8.0
 
-# Daftar platform — sama persis dengan repo sosmed-scanner.
+# Daftar platform — 20 pertama sama dengan repo sosmed-scanner,
+# 5 terakhir tambahan v0.1.5 yang lolos uji live 200/404.
 PLATFORMS = {
     "GitHub": "https://github.com/{username}",
     "GitLab": "https://gitlab.com/{username}",
@@ -42,6 +51,11 @@ PLATFORMS = {
     "Chess.com": "https://www.chess.com/member/{username}",
     "Docker Hub": "https://hub.docker.com/u/{username}",
     "Hugging Face": "https://huggingface.co/{username}",
+    "Vimeo": "https://vimeo.com/{username}",
+    "Kaggle": "https://www.kaggle.com/{username}",
+    "itch.io": "https://{username}.itch.io",
+    "Spotify": "https://open.spotify.com/user/{username}",
+    "Patreon": "https://www.patreon.com/{username}",
 }
 
 USERNAME_PATTERN = re.compile(r"^[A-Za-z0-9._-]{1,39}$")

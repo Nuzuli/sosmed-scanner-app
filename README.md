@@ -1,13 +1,16 @@
 # Sosmed Scanner — Aplikasi Android
 
-Versi aplikasi Android dari **Sosmed Scanner**: ketik satu username, lalu
-aplikasi memeriksa apakah username itu dipakai di **20 platform** (GitHub,
-GitLab, Reddit, Medium, DEV, PyPI, YouTube, Mastodon, Tumblr, Flickr,
-SoundCloud, Dribbble, Linktree, Gravatar, Codeberg, SourceHut, Keybase,
-Chess.com, Docker Hub, dan Hugging Face).
+Versi aplikasi Android dari **Sosmed Scanner** (v0.1.5): ketik satu
+username, lalu aplikasi memeriksa apakah username itu dipakai di
+**25 platform** (GitHub, GitLab, Reddit, Medium, DEV, PyPI, YouTube,
+Mastodon, Tumblr, Flickr, SoundCloud, Dribbble, Linktree, Gravatar,
+Codeberg, SourceHut, Keybase, Chess.com, Docker Hub, Hugging Face,
+Vimeo, Kaggle, itch.io, Spotify, dan Patreon).
 
 Hasil yang ditemukan bisa diketuk untuk membuka halaman profilnya di
-browser. Mesin pemindainya sama persis dengan versi terminal
+browser, dan tombol **Salin Hasil** menyalin ringkasan teks hasil scan
+(username, jumlah ditemukan, daftar platform + URL) setelah pemindaian
+selesai. Mesin pemindainya sama dengan versi terminal
 ([sosmed-scanner](https://github.com/Nuzuli/sosmed-scanner)) dan hanya
 memakai pustaka standar Python, jadi aplikasinya ringan.
 
@@ -16,8 +19,8 @@ memakai pustaka standar Python, jadi aplikasinya ringan.
 | File | Isi |
 | --- | --- |
 | `main.py` | Antarmuka aplikasi (Kivy, bahasa Indonesia). Pemindaian berjalan di thread latar supaya layar tidak membeku. |
-| `scanner.py` | Mesin pemindai: daftar 20 platform + logika cek username (HTTP 200 = ditemukan, 404 = tidak ditemukan). |
-| `buildozer.spec` | Pengaturan Buildozer untuk membungkus aplikasi jadi APK (nama paket `org.nuzuli.sosmedscanner`, versi 0.1.0, izin Internet). |
+| `scanner.py` | Mesin pemindai: daftar 25 platform + logika cek username (HTTP 200 = ditemukan, 404 = tidak ditemukan). |
+| `buildozer.spec` | Pengaturan Buildozer untuk membungkus aplikasi jadi APK (nama paket `org.nuzuli.sosmedscanner`, versi 0.1.5, izin Internet). |
 | `.github/workflows/build-apk.yml` | Workflow GitHub Actions yang membangun APK secara otomatis dan menyediakannya sebagai artifact. |
 
 ## Langkah selanjutnya
