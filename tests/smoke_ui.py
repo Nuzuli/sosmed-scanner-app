@@ -30,8 +30,8 @@ try:
         ScanResult,
     )
 
-    # Versi + jumlah platform v0.1.5.
-    assert APP_VERSION == "0.1.5", APP_VERSION
+    # Versi + jumlah platform v0.1.6.
+    assert APP_VERSION == "0.1.6", APP_VERSION
     assert len(PLATFORMS) == 25, len(PLATFORMS)
     for name in ("Vimeo", "Kaggle", "itch.io", "Spotify", "Patreon"):
         assert name in PLATFORMS, name
@@ -99,8 +99,20 @@ try:
     assert "GitLab" not in pasted, pasted
     print("COPY-AFTER-SCAN OK:\n" + pasted)
 
+    # Filter Hanya Ditemukan v0.1.6.
+    assert len(app.results_layout.children) == 4
+    app.filter_button.dispatch("on_release")
+    assert app.only_found is True
+    assert app.filter_button.text == "Filter: Hanya Ditemukan"
+    assert len(app.results_layout.children) == 2, len(app.results_layout.children)
+    app.filter_button.dispatch("on_release")
+    assert app.only_found is False
+    assert len(app.results_layout.children) == 4
+    print("FILTER OK")
+
     print("SMOKE PASS")
 except Exception:
     traceback.print_exc()
     print("SMOKE FAIL")
     sys.exit(1)
+
