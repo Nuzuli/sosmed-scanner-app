@@ -18,10 +18,10 @@ source.include_exts = py,png,jpg,kv,atlas
 # File yang dikecualikan dari bundel
 source.exclude_dirs = tests, .git, .github, venv, .venv
 
-# Versi aplikasi (0.1.5 = 25 platform + tombol Salin Hasil;
+# Versi aplikasi (0.1.6 = filter Hanya Ditemukan; 0.1.5 = 25 platform + tombol Salin Hasil;
 # 0.1.2 = perbaikan crash v0.1.1: background_down diisi tuple warna
 # padahal hanya menerima str — lihat main.py)
-version = 0.1.5
+version = 0.1.6
 
 # Ikon aplikasi (baru di v0.1.1: kaca pembesar + siluet pengguna,
 # latar teal gelap — menggantikan ikon bawaan Kivy)
