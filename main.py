@@ -18,6 +18,11 @@ Button.background_down accept only str", terbukti lewat uji asap
 headless Kivy 2.3.2, 7 Des 2026). background_down diisi "" saja;
 warna keadaan ditekan tidak dipakai.
 
+v0.1.6: tombol filter "Hanya Ditemukan" — menyembunyikan baris
+tidak ditemukan/tidak bisa dicek supaya profil yang ketemu gampang
+dilihat; ketuk lagi untuk menampilkan semua. Filter juga berlaku
+untuk baris yang masuk selama pemindaian berjalan.
+
 v0.1.5: platform 20 -> 25 (Vimeo, Kaggle, itch.io, Spotify, Patreon —
 hanya yang lolos uji live 200 untuk username ada / 404 untuk username
 acak) + tombol "Salin Hasil" yang menyalin ringkasan teks hasil scan
@@ -136,6 +141,7 @@ class SosmedScannerApp(App):
         self.last_results = []
         self.scan_running = False
         self.scan_finished = False
+        self.only_found = False
         root = BoxLayout(orientation="vertical", padding=16, spacing=10)
 
         root.add_widget(
@@ -197,6 +203,20 @@ class SosmedScannerApp(App):
         self.copy_button.bind(on_release=self._copy_results)
         button_row.add_widget(self.copy_button)
         root.add_widget(button_row)
+
+        self.filter_button = Button(
+            text="Filter: Semua",
+            font_size="16sp",
+            bold=True,
+            color=TEXT_WHITE,
+            background_normal="",
+            background_color=SLATE,
+            background_down="",
+        )
+        self.filter_button.bind(on_release=self._toggle_filter)
+        self.filter_button.size_hint_y = None
+        self.filter_button.height = "48dp"
+        root.add_widget(self.filter_button)
 
         self.status_label = Label(
             text="",
@@ -297,7 +317,24 @@ class SosmedScannerApp(App):
 
     def _add_result(self, result: ScanResult):
         self.last_results.append(result)
-        self.results_layout.add_widget(ResultRow(result))
+        if not self.only_found or result.found:
+            self.results_layout.add_widget(ResultRow(result))
+
+    def _toggle_filter(self, _instance):
+        self.only_found = not self.only_found
+        self.filter_button.text = (
+            "Filter: Hanya Ditemukan" if self.only_found
+            else "Filter: Semua"
+        )
+        self.results_layout.clear_widgets()
+        for result in self.last_results:
+            if not self.only_found or result.found:
+                self.results_layout.add_widget(ResultRow(result))
+        if self.only_found and self.last_results:
+            found = sum(1 for r in self.last_results if r.found)
+            self.status_label.text = (
+                f"Menampilkan {found} profil yang ditemukan."
+            )
 
     def _copy_results(self, _instance):
         if self.scan_running:
