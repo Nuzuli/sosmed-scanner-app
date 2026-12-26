@@ -5,6 +5,7 @@ pola validasi username dan cara mendeteksi ditemukan/tidak (HTTP 200 =
 ditemukan, 404 = tidak ditemukan) sama persis. Hanya memakai pustaka
 standar (urllib) supaya build mobile tetap ringan.
 
+v0.1.6: tanpa perubahan mesin (fitur filter ada di UI main.py).
 v0.1.5: daftar platform 20 -> 25. Lima tambahan (Vimeo, Kaggle,
 itch.io, Spotify, Patreon) diuji live 17 Des 2026: username yang
 pasti ada memberi 200 dan username acak memberi 404. Kandidat lain
@@ -21,7 +22,7 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Callable, Iterator, List, Optional
 
-APP_VERSION = "0.1.5"
+APP_VERSION = "0.1.6"
 USER_AGENT = (
     f"sosmed-scanner-app/{APP_VERSION} "
     "(+https://github.com/Nuzuli/sosmed-scanner)"
