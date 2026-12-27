@@ -21,7 +21,7 @@ source.exclude_dirs = tests, .git, .github, venv, .venv
 # Versi aplikasi (0.1.6 = filter Hanya Ditemukan; 0.1.5 = 25 platform + tombol Salin Hasil;
 # 0.1.2 = perbaikan crash v0.1.1: background_down diisi tuple warna
 # padahal hanya menerima str — lihat main.py)
-version = 0.1.6
+version = 0.1.7
 
 # Ikon aplikasi (baru di v0.1.1: kaca pembesar + siluet pengguna,
 # latar teal gelap — menggantikan ikon bawaan Kivy)
@@ -50,9 +50,9 @@ fullscreen = 0
 android.permissions = INTERNET,ACCESS_NETWORK_STATE
 
 # API level
-android.api = 33
-android.minapi = 21
-android.ndk_api = 21
+android.api = 36
+android.minapi = 26
+android.ndk_api = 26
 
 # Terima lisensi SDK secara otomatis (perlu untuk build di GitHub Actions)
 android.accept_sdk_license = True
@@ -63,13 +63,13 @@ android.accept_sdk_license = True
 # stabil, jadi build mati di "Aidl not found" (run #6, issue #1).
 # SDK disiapkan duluan oleh workflow dengan build-tools stabil,
 # token ini mencegah Buildozer menimpanya dengan versi uji coba.
-android.skip_update = True
+android.skip_update = False
 
 # Kunci python-for-android ke rilis stabil v2024.01.21 (Python 3.11,
 # Kivy 2.3.0). Tanpa kunci ini Buildozer mengambil cabang master
 # terbaru (Python 3.14) yang pip internalnya rusak dan membuat build
 # gagal di tahap install modul (run #10/#11, issue #3).
-p4a.branch = v2024.01.21
+p4a.branch = develop
 
 # Arsitektur target: DUA-DUANYA. Pelajaran dari uji install
 # 2026-12-06: Galaxy A02s ber-SoC 64-bit tetapi firmware Android-nya
@@ -84,3 +84,4 @@ android.archs = arm64-v8a, armeabi-v7a
 log_level = 2
 
 warn_on_root = 1
+android.ndk = 29
