@@ -53,6 +53,7 @@ android.permissions = INTERNET,ACCESS_NETWORK_STATE
 android.api = 36
 android.minapi = 26
 android.ndk_api = 26
+android.ndk = 29
 
 # Terima lisensi SDK secara otomatis (perlu untuk build di GitHub Actions)
 android.accept_sdk_license = True
@@ -63,12 +64,11 @@ android.accept_sdk_license = True
 # stabil, jadi build mati di "Aidl not found" (run #6, issue #1).
 # SDK disiapkan duluan oleh workflow dengan build-tools stabil,
 # token ini mencegah Buildozer menimpanya dengan versi uji coba.
-android.skip_update = False
+android.skip_update = True
 
-# Kunci python-for-android ke rilis stabil v2024.01.21 (Python 3.11,
-# Kivy 2.3.0). Tanpa kunci ini Buildozer mengambil cabang master
-# terbaru (Python 3.14) yang pip internalnya rusak dan membuat build
-# gagal di tahap install modul (run #10/#11, issue #3).
+# python-for-android cabang develop: syarat Play Store / 16 KB
+# (butuh Python 3.14 di workflow) + NDK 29 di atas (r28+ alignment
+# 16 KB bawaan). Dulu v2024.01.21 menghasilkan library 4 KB.
 p4a.branch = develop
 
 # Arsitektur target: DUA-DUANYA. Pelajaran dari uji install
@@ -84,4 +84,3 @@ android.archs = arm64-v8a, armeabi-v7a
 log_level = 2
 
 warn_on_root = 1
-android.ndk = 29
