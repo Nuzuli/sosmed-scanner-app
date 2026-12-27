@@ -8,6 +8,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 55
+    env:
+      ACLOCAL_PATH: /usr/share/aclocal
     permissions:
       contents: read
       issues: write
@@ -26,7 +28,14 @@ jobs:
       - name: Pasang dependensi sistem
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev automake
+          # libltdl-dev + libtool-bin WAJIB di Ubuntu 24.04: resep
+          # libffi p4a menjalankan autoreconf yang butuh makro
+          # LT_SYS_SYMBOL_USCORE dari ltdl.m4 (paket libltdl-dev,
+          # BUKAN libtool). Tanpa itu: "configure.ac:215: error:
+          # possibly undefined macro: LT_SYS_SYMBOL_USCORE"
+          # (run #46, issue #20). ACLOCAL_PATH di bawah memastikan
+          # aclocal menemukan makro itu.
+          sudo apt-get install -y git zip unzip autoconf libtool libtool-bin libltdl-dev pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev automake
       - name: Pasang Buildozer terbaru
         run: |
           python -m pip install --upgrade pip
