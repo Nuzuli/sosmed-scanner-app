@@ -1,4 +1,7 @@
-# Resep lokal libthorvg: sama seperti p4a develop, TANPA loader png/jpg.
+# Resep lokal libthorvg: sama seperti p4a develop, TANPA loader png/jpg/webp.
+# Run #49 gagal link: undefined symbol WebPGetInfo/WebPDecodeBGRA/WebPFree
+# -- resep libwebp p4a tidak menyediakannya ke thorvg. WebP tetap
+# ditangani SDL2_image.
 # Run #48 gagal link: undefined symbol tj* (TurboJPEG) -- resep jpeg
 # p4a tidak menyediakannya. JPG tetap ditangani SDL2_image.
 # Run #47 gagal link: ld.lld undefined symbol png_image_* --
@@ -23,7 +26,7 @@ class LibThorVGRecipe(MesonRecipe):
         "-Dbindings=capi",
         "-Dtools=all",
         "-Dengines=cpu,gl",
-        "-Dloaders=svg,ttf,webp",
+        "-Dloaders=svg,ttf",
         "-Dextra=opengl_es,lottie_exp,openmp",
     ]
     need_stl_shared = True
