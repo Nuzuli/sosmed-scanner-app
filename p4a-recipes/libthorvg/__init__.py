@@ -1,4 +1,6 @@
-# Resep lokal libthorvg: sama seperti p4a develop, TANPA loader png.
+# Resep lokal libthorvg: sama seperti p4a develop, TANPA loader png/jpg.
+# Run #48 gagal link: undefined symbol tj* (TurboJPEG) -- resep jpeg
+# p4a tidak menyediakannya. JPG tetap ditangani SDL2_image.
 # Run #47 gagal link: ld.lld undefined symbol png_image_* --
 # libpng16 dari resep png p4a tidak menyediakan simplified API
 # yang dipakai loader png thorvg. Kivy tidak butuh loader itu
@@ -21,7 +23,7 @@ class LibThorVGRecipe(MesonRecipe):
         "-Dbindings=capi",
         "-Dtools=all",
         "-Dengines=cpu,gl",
-        "-Dloaders=svg,jpg,ttf,webp",
+        "-Dloaders=svg,ttf,webp",
         "-Dextra=opengl_es,lottie_exp,openmp",
     ]
     need_stl_shared = True
