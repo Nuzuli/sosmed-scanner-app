@@ -71,6 +71,9 @@ android.skip_update = True
 # 16 KB bawaan). Dulu v2024.01.21 menghasilkan library 4 KB.
 p4a.branch = develop
 
+# Resep lokal (libthorvg tanpa loader png, lihat p4a-recipes/)
+p4a.local_recipes = ./p4a-recipes
+
 # Arsitektur target: DUA-DUANYA. Pelajaran dari uji install
 # 2026-12-06: Galaxy A02s ber-SoC 64-bit tetapi firmware Android-nya
 # 32-bit, jadi APK arm64-v8a murni ditolak ("aplikasi tidak
